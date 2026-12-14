@@ -3,15 +3,15 @@ using UnityEngine;
 
 /// <summary>
 /// Attached to the player spacecraft. Detects nearby planets or the distress probe,
-/// handles hold-[F] scanning, and emits inspect events on [I].
+/// handles hold-[F] scanning, and exposes the focused planet for [I] inspection.
+/// The [I] key itself is owned by GameFlowManager (single owner = no same-frame open/close).
 /// </summary>
 public class PlanetScanner : MonoBehaviour
 {
     public float scanDuration = 1.8f;
     public float lookAngleLimit = 60f;
 
-    public static event Action<PlanetData> OnInspectPlanetRequested;
-
+    /// <summary>Planet in the look cone and approach radius (used for scanning, prompts, and [I] inspect).</summary>
     public PlanetTarget FocusedPlanet { get; private set; }
     public DistressProbe FocusedProbe { get; private set; }
     public float ScanProgress01 { get; private set; }
@@ -33,7 +33,7 @@ public class PlanetScanner : MonoBehaviour
             return;
         }
 
-        UpdateFocusTarget();
+        RefreshTargets();
 
         bool canScanPlanet = FocusedPlanet != null && !FocusedPlanet.IsScanned;
         bool canScanProbe = FocusedProbe != null && !FocusedProbe.IsRecovered &&
@@ -59,12 +59,6 @@ public class PlanetScanner : MonoBehaviour
         {
             ResetScanState();
         }
-
-        if (FocusedPlanet != null && GameInput.Pressed(GameInput.Info))
-        {
-            if (FocusedPlanet.data != null)
-                OnInspectPlanetRequested?.Invoke(FocusedPlanet.data);
-        }
     }
 
     void ResetScanState()
@@ -75,8 +69,14 @@ public class PlanetScanner : MonoBehaviour
         SpaceAudioManager.Instance?.SetScanning(false, 0f);
     }
 
-    void UpdateFocusTarget()
+    int _lastRefreshFrame = -1;
+
+    /// <summary>Recomputes FocusedProbe and FocusedPlanet (once per frame).</summary>
+    public void RefreshTargets()
     {
+        if (_lastRefreshFrame == Time.frameCount) return;
+        _lastRefreshFrame = Time.frameCount;
+
         FocusedProbe = null;
         var probe = DistressProbe.Instance;
         if (probe != null && !probe.IsRecovered && MissionManager.Instance != null && MissionManager.Instance.IsBeaconMissionActive)

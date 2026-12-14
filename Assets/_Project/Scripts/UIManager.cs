@@ -3,6 +3,8 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI; 
 
+/// <summary>LEGACY: replaced by HudController + GameFlowManager. Not used in SolarSystem.unity.</summary>
+[System.Obsolete("Legacy UI. Use HudController (dossier) + GameFlowManager (state / [I] key) instead.")]
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance;

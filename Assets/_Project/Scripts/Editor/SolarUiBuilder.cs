@@ -27,7 +27,9 @@ public static class SolarUiBuilder
         if (canvasGo == null)
             canvasGo = new GameObject("Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
 
+#pragma warning disable 0618 // UIManager is legacy; we only look for it to strip it from old scenes.
         var legacyUi = canvasGo.GetComponent<UIManager>();
+#pragma warning restore 0618
         if (legacyUi != null) Object.DestroyImmediate(legacyUi, true);
 
         for (int i = canvasGo.transform.childCount - 1; i >= 0; i--)

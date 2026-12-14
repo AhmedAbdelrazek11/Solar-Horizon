@@ -21,7 +21,8 @@ public class OrbitBody : MonoBehaviour
 
     Vector3[] _followerOffsets;
 
-    public Vector3 Center => center ? center.position : Vector3.zero;
+    // Without an explicit center, orbit the true world origin (the Sun), which moves under a FloatingOrigin shift.
+    public Vector3 Center => center ? center.position : FloatingOrigin.WorldOrigin;
 
     void Awake()
     {

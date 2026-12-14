@@ -24,6 +24,7 @@ public class GameFlowManager : MonoBehaviour
     public HudController hud;
     public GameShellUI shell;
     public OrbitLines orbitLines;
+    public PlanetScanner scanner;
     public CanvasGroup fadeOverlay;
 
     public GameState State { get; private set; } = GameState.Title;
@@ -44,13 +45,11 @@ public class GameFlowManager : MonoBehaviour
 
     void OnEnable()
     {
-        PlanetScanner.OnInspectPlanetRequested += OpenPlanetDetails;
         HudController.OnDetailsClosedRequested += ClosePlanetDetails;
     }
 
     void OnDisable()
     {
-        PlanetScanner.OnInspectPlanetRequested -= OpenPlanetDetails;
         HudController.OnDetailsClosedRequested -= ClosePlanetDetails;
     }
 
@@ -61,6 +60,8 @@ public class GameFlowManager : MonoBehaviour
         if (hud == null) hud = FindFirstObjectByType<HudController>();
         if (shell == null) shell = FindFirstObjectByType<GameShellUI>();
         if (orbitLines == null) orbitLines = FindFirstObjectByType<OrbitLines>();
+        if (scanner == null && ship != null) scanner = ship.GetComponent<PlanetScanner>();
+        if (scanner == null) scanner = FindFirstObjectByType<PlanetScanner>();
 
         if (orbitLines != null)
             orbitLines.SetVisible(GameSettings.ShowOrbits);
@@ -112,9 +113,20 @@ public class GameFlowManager : MonoBehaviour
                     break;
             }
         }
-        else if (State == GameState.PlanetDetails && GameInput.Pressed(GameInput.Info))
+        else if (GameInput.Pressed(GameInput.Info))
         {
-            ClosePlanetDetails();
+            // Single owner of [I]: one press = one toggle, so it can never open and close in the same frame.
+            if (State == GameState.PlanetDetails)
+            {
+                ClosePlanetDetails();
+            }
+            else if (State == GameState.Playing && scanner != null)
+            {
+                scanner.RefreshTargets();
+                var target = scanner.FocusedPlanet;
+                if (target != null && target.data != null)
+                    OpenPlanetDetails(target.data);
+            }
         }
     }
 

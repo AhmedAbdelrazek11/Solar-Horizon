@@ -1,5 +1,7 @@
 ﻿using UnityEngine;
 
+/// <summary>LEGACY: replaced by PlanetTarget + PlanetScanner. Not used in SolarSystem.unity.</summary>
+[System.Obsolete("Legacy planet trigger. Use PlanetTarget on the planet and PlanetScanner on the ship instead.")]
 public class PlanetInfo : MonoBehaviour
 {
     [Header("Planet Data")]

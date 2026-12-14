@@ -129,6 +129,12 @@ public class SpaceShipControl : MonoBehaviour
         GameInput.EnsureCreated();
     }
 
+    void OnEnable() { FloatingOrigin.OnOriginShifted += HandleOriginShift; }
+    void OnDisable() { FloatingOrigin.OnOriginShifted -= HandleOriginShift; }
+
+    // Spawn point is cached in world space, so it has to travel with the floating origin.
+    void HandleOriginShift(Vector3 delta) { _spawnPos += delta; }
+
     void SyncHeadingFromTransform()
     {
         Vector3 e = transform.eulerAngles;
