@@ -191,14 +191,29 @@ public class SpaceShipControl : MonoBehaviour
         }
 
         float rawThrust = GameInput.ReadAxis(GameInput.Thrust);
-        bool wantsBoost = GameInput.Held(GameInput.Boost) && rawThrust >= -0.05f && BoostFuel > 0.02f;
+        bool unlimitedBoost = GameSettings.UnlimitedBoost;
+        if (unlimitedBoost && BoostFuel < 1f)
+        {
+            BoostFuel = 1f;
+            _rechargeTimer = 0f;
+        }
+
+        bool wantsBoost = GameInput.Held(GameInput.Boost) && rawThrust >= -0.05f && (unlimitedBoost || BoostFuel > 0.02f);
 
         if (wantsBoost)
         {
             IsBoosting = true;
             ThrottleInput = Mathf.Max(rawThrust, 1f);
-            BoostFuel = Mathf.Max(0f, BoostFuel - boostDrainPerSec * Time.deltaTime);
-            _rechargeTimer = boostRechargeDelay;
+            if (unlimitedBoost)
+            {
+                BoostFuel = 1f;
+                _rechargeTimer = 0f;
+            }
+            else
+            {
+                BoostFuel = Mathf.Max(0f, BoostFuel - boostDrainPerSec * Time.deltaTime);
+                _rechargeTimer = boostRechargeDelay;
+            }
             if (!_wasBoosting)
             {
                 SpaceAudioManager.Instance?.PlayBoost();
@@ -209,7 +224,12 @@ public class SpaceShipControl : MonoBehaviour
         {
             IsBoosting = false;
             ThrottleInput = rawThrust;
-            if (_rechargeTimer > 0f) _rechargeTimer -= Time.deltaTime;
+            if (unlimitedBoost)
+            {
+                BoostFuel = 1f;
+                _rechargeTimer = 0f;
+            }
+            else if (_rechargeTimer > 0f) _rechargeTimer -= Time.deltaTime;
             else BoostFuel = Mathf.Min(1f, BoostFuel + boostRechargePerSec * Time.deltaTime);
         }
         _wasBoosting = IsBoosting;

@@ -11,6 +11,7 @@ public static class GameSettings
     const string KeyMouseSens = "SV_MouseSens_v2";
     const string KeyInvertY = "SV_InvertY";
     const string KeyShowOrbits = "SV_ShowOrbits";
+    const string KeyUnlimitedBoost = "SV_UnlimitedBoost";
     const string KeyQuality = "SV_Quality";
 
     public static event Action OnSettingsChanged;
@@ -43,6 +44,12 @@ public static class GameSettings
     {
         get => PlayerPrefs.GetInt(KeyShowOrbits, 1) == 1;
         set { PlayerPrefs.SetInt(KeyShowOrbits, value ? 1 : 0); PlayerPrefs.Save(); OnSettingsChanged?.Invoke(); }
+    }
+
+    public static bool UnlimitedBoost
+    {
+        get => PlayerPrefs.GetInt(KeyUnlimitedBoost, 0) == 1;
+        set { PlayerPrefs.SetInt(KeyUnlimitedBoost, value ? 1 : 0); PlayerPrefs.Save(); OnSettingsChanged?.Invoke(); }
     }
 
     public static int QualityLevel

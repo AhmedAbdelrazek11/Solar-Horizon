@@ -346,7 +346,7 @@ public static class SolarUiBuilder
 
         var card = CreateGlassPanel("SettingsCard", dim.transform,
             new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-            Vector2.zero, new Vector2(620f, 540f));
+            Vector2.zero, new Vector2(620f, 594f));
         CreateAccentStrip(card.transform, Palette.AccentCyan);
 
         CreateTopBandText("SettingsTitle", card.transform, "SYSTEM SETTINGS", 28, Palette.TextPrimary, TextAlignmentOptions.Center,
@@ -358,11 +358,12 @@ public static class SolarUiBuilder
 
         shell.invertYToggle = CreateToggleRow(card.transform, "INVERT PITCH (Y-AXIS)", 290f);
         shell.orbitsToggle = CreateToggleRow(card.transform, "SHOW ORBIT LINES", 344f);
+        shell.unlimitedBoostToggle = CreateToggleRow(card.transform, "UNLIMITED BOOST", 398f);
 
         CreateTopBandText("QualLbl", card.transform, "GRAPHICS QUALITY", 16, Palette.TextPrimary, TextAlignmentOptions.Left,
-            44f, 280f, 392f, 34f);
+            44f, 280f, 446f, 34f);
         shell.qualityCycleButton = CreateButton("QualityBtn", card.transform, "PC",
-            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-150f, -408f), new Vector2(220f, 40f), false);
+            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-150f, -462f), new Vector2(220f, 40f), false);
         shell.qualityValueText = shell.qualityCycleButton.GetComponentInChildren<TextMeshProUGUI>();
 
         shell.settingsBackButton = CreateButton("BackBtn", card.transform, "BACK",

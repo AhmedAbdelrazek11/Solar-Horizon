@@ -8,6 +8,7 @@ Shader "SolarVoyager/PlanetAtmosphere"
         _Power ("Rim Power", Range(0.5, 12)) = 4.5
         _Intensity ("Intensity", Range(0, 8)) = 1.05
         _DayWrap ("Day Side Wrap", Range(-1, 1)) = 0.25
+        _NightFloor ("Night Rim Floor", Range(0, 0.3)) = 0.07
         _SunPosition ("Sun Position (world)", Vector) = (0, 0, 0, 0)
     }
 
@@ -28,9 +29,11 @@ Shader "SolarVoyager/PlanetAtmosphere"
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
+            float4 _SunWorldPosition;
+
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color;
-                half _Power, _Intensity, _DayWrap;
+                half _Power, _Intensity, _DayWrap, _NightFloor;
                 float4 _SunPosition;
             CBUFFER_END
 
@@ -50,12 +53,13 @@ Shader "SolarVoyager/PlanetAtmosphere"
             {
                 float3 n = normalize(i.normalWS);
                 float3 v = normalize(GetWorldSpaceViewDir(i.positionWS));
-                float3 l = normalize(_SunPosition.xyz - i.positionWS);
+                float3 sunPos = _SunWorldPosition.w > 0.5 ? _SunWorldPosition.xyz : _SunPosition.xyz;
+                float3 l = normalize(sunPos - i.positionWS);
 
                 float ndotv = saturate(dot(n, v));
                 // Peak near the planet's surface rim and feather smoothly to 0 at the outer shell grazing edge
                 float rim = pow(1.0 - ndotv, _Power) * smoothstep(0.0, 0.28, ndotv);
-                float day = smoothstep(-_DayWrap - 0.2, 0.6, dot(n, l));
+                float day = lerp(_NightFloor, 1.0, smoothstep(-_DayWrap - 0.2, 0.6, dot(n, l)));
                 float scatter = 1.0 + 1.4 * pow(saturate(dot(-v, l)), 6.0);
 
                 return half4(_Color.rgb * rim * day * scatter * _Intensity, 1);

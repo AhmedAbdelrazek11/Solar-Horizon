@@ -35,6 +35,7 @@ public class GameShellUI : MonoBehaviour
     public TextMeshProUGUI sensValueText;
     public Toggle invertYToggle;
     public Toggle orbitsToggle;
+    public Toggle unlimitedBoostToggle;
     public Button qualityCycleButton;
     public TextMeshProUGUI qualityValueText;
     public Button settingsBackButton;
@@ -110,6 +111,9 @@ public class GameShellUI : MonoBehaviour
                 if (ol != null) ol.SetVisible(v);
             });
 
+        if (unlimitedBoostToggle)
+            unlimitedBoostToggle.onValueChanged.AddListener(v => { Click(); GameSettings.UnlimitedBoost = v; });
+
         if (qualityCycleButton)
             qualityCycleButton.onClick.AddListener(() =>
             {
@@ -169,6 +173,7 @@ public class GameShellUI : MonoBehaviour
 
         if (invertYToggle) invertYToggle.SetIsOnWithoutNotify(GameSettings.InvertY);
         if (orbitsToggle) orbitsToggle.SetIsOnWithoutNotify(GameSettings.ShowOrbits);
+        if (unlimitedBoostToggle) unlimitedBoostToggle.SetIsOnWithoutNotify(GameSettings.UnlimitedBoost);
 
         if (qualityValueText && QualitySettings.names.Length > 0)
         {
