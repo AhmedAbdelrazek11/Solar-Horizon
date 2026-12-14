@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dd167f6ebf0cdd4d9c3cf9f2414715e, type: 3}
+  m_Name: UranusData
+  m_EditorClassIdentifier: Assembly-CSharp::PlanetData
+  planetName: Uranus
+  titleColor: {r: 0.40784314, g: 1, b: 1, a: 1}
+  description: "\n<b>Nickname:</b> The Ice Giant / The Sideways Planet\r\n<b>Planet
+    Type:</b> Ice Giant\r\n<b>Gravity:</b> 8.69 m/s\xB2\r\n<b>Radius:</b> 25,362
+    km\r\n<b>Mass:</b> 8.68 \xD7 10^25 kg\r\n<b>Distance from Sun:</b> 2.9 Billion
+    km\r\n<b>Orbital Period:</b> 84 Earth Years\r\n<b>Length of Day:</b> 17.2 Hours\r\n<b>Moons:</b>
+    28 (Including Miranda & Ariel)\r\n<b>Cloud Top Temp:</b> -195\xB0C\r\n\r\n- Uranus
+    is the first planet found with the aid of a telescope.\n\r\n- It is an ice giant;
+    most of its mass is a hot, dense fluid of \n\"icy\" materialswater, methane,
+    and ammonia\u2014above a small rocky core.\n\r\n- Uranus has a unique tilt: it
+    rotates on its side, making it look like a rolling ball as it orbits the Sun.\n\r\n-
+    Like Saturn, it has 13 faint rings.\n\n<>"
+  planetIcon: {fileID: 21300000, guid: 44e4584f4348f8144bbb6356f99d3d32, type: 3}

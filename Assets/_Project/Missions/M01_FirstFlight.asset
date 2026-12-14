@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 043cf4c8deea3174a8a3735b481a8cd1, type: 3}
+  m_Name: M01_FirstFlight
+  m_EditorClassIdentifier: Assembly-CSharp::MissionData
+  missionId: M01
+  title: First Flight
+  briefing: Pilot your shuttle into low approach over Earth. Hold [T] for Auto-Align
+    or [Shift] to boost.
+  type: 0
+  targetNames:
+  - Earth
+  holdDuration: 0
+  completionFact: Earth is the only known world with liquid surface oceans and a
+    protective nitrogen-oxygen atmosphere.

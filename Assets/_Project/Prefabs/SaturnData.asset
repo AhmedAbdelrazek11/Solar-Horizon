@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dd167f6ebf0cdd4d9c3cf9f2414715e, type: 3}
+  m_Name: SaturnData
+  m_EditorClassIdentifier: Assembly-CSharp::PlanetData
+  planetName: Saturn
+  titleColor: {r: 0.8792453, g: 0.7763902, b: 0.6221075, a: 1}
+  description: "\n<b>Nickname:</b> The Ringed Planet\r\n<b>Planet Type:</b> Gas Giant\r\n<b>Gravity:</b>
+    10.44 m/s\xB2\r\n<b>Radius:</b> 58,232 km\r\n<b>Mass:</b> 5.68 \xD7 10^26 kg\r\n<b>Distance
+    from Sun:</b> 1.4 Billion km\r\n<b>Orbital Period:</b> 29.5 Earth Years\r\n<b>Length
+    of Day:</b> 10.7 Hours\r\n<b>Moons:</b> 146 (Including Titan)\r\n<b>Cloud Top
+    Temp:</b> -138\xB0C\r\n\r\n- Saturn is the second-largest planet in our solar
+    system and is adorned with a dazzling, complex system of icy rings.\n\r\n- It
+    is the least dense planet in our solar system; it is the only planet that would
+    float in water if there were an ocean big enough.\n\r\n- Saturn's rings are thought
+    to be pieces of comets, asteroids, or shattered moons that broke up before they
+    reached the planet.\n\n<>"
+  planetIcon: {fileID: 21300000, guid: d94233ba36167d34ab65ccfd4dfdd9a3, type: 3}

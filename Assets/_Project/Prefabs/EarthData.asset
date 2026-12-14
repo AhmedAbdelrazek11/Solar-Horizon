@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dd167f6ebf0cdd4d9c3cf9f2414715e, type: 3}
+  m_Name: EarthData
+  m_EditorClassIdentifier: Assembly-CSharp::PlanetData
+  planetName: Earth
+  titleColor: {r: 0, g: 0.74509805, b: 1, a: 0.5019608}
+  description: "<b>- Nickname:</b> The Blue Marble\r\n<b>- Planet Type:</b> Terrestrial\r\n<b>-
+    Gravity:</b> 9.807 m/s\xB2\r\n<b>- Radius:</b> 6,371 km\r\n<b>- Mass:</b> 5.97
+    \xD7 10^24 kg\r\n<b>- Distance from Sun:</b> 149.6 Million km\r\n<b>- Orbital
+    Period:</b> 365.25 Days\r\n<b>- Length of Day:</b> 24 Hours\r\n<b>- Moons:</b>
+    1 (The Moon)\r\n<b>- Surface Temp:</b> -89\xB0C to 58\xB0C\r\n\r\n- The only
+    astronomical object known to harbor life.\n\r\n- About 71% of Earth's surface
+    is made up of the ocean, dwarfing Earth's polar ice, lakes, and rivers.\n\r\n-
+    Its atmosphere consists mostly of nitrogen (78%) and oxygen (21%), protecting
+    the surface from meteoroids and solar radiation.\n\n"
+  planetIcon: {fileID: 21300000, guid: 0678c7fda02248a4f99250b42f40938c, type: 3}
