@@ -336,7 +336,14 @@ public class HudController : MonoBehaviour
     {
         if (bar == null) return;
         float v = Mathf.Clamp01(value01);
-        bar.fillAmount = v;
-        bar.rectTransform.anchorMax = new Vector2(v, 1f);
+        if (bar.type == Image.Type.Filled && bar.sprite != null)
+        {
+            bar.rectTransform.anchorMax = new Vector2(1f, 1f);
+            bar.fillAmount = v;
+        }
+        else
+        {
+            bar.rectTransform.anchorMax = new Vector2(v, 1f);
+        }
     }
 }

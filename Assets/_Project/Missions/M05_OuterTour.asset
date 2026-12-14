@@ -14,11 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
   missionId: M05
   title: Grand Outer Tour
-  briefing: 'Complete the outer solar system flyby sequence: Saturn, then Uranus,
-    then Neptune.'
+  briefing: 'Complete the outer solar system flyby sequence: Uranus, then Neptune.'
   type: 4
   targetNames:
-  - Saturn
   - Uranus
   - Neptune
   holdDuration: 0

@@ -282,16 +282,25 @@ public class MissionManager : MonoBehaviour
                 var pt = PlanetTarget.FindByName(stepTarget);
                 CurrentWaypointTarget = pt != null ? pt.transform : null;
                 CurrentWaypointLabel = stepTarget;
-                CurrentObjectiveText = string.Format("Grand Tour ({0}/{1}): Visit {2}", CurrentStepIndex + 1, mission.targetNames.Length, stepTarget);
+                CurrentObjectiveText = string.Format("Grand Tour ({0}/{1}): Visit {2}", CurrentStepIndex, mission.targetNames.Length, stepTarget);
                 CurrentProgress01 = (float)CurrentStepIndex / mission.targetNames.Length;
 
                 if (pt != null && Vector3.Distance(_ship.transform.position, pt.transform.position) <= pt.approachRadius)
                 {
                     CurrentStepIndex++;
+                    CurrentProgress01 = (float)CurrentStepIndex / mission.targetNames.Length;
                     OnNotification?.Invoke("WAYPOINT REACHED", stepTarget + " logged in flight computer", Palette.AccentCyan);
                     SpaceAudioManager.Instance?.PlayMissionComplete();
                     if (CurrentStepIndex >= mission.targetNames.Length)
                         CompleteActiveMission();
+                    else
+                    {
+                        string nextTarget = mission.targetNames[CurrentStepIndex];
+                        var nextPt = PlanetTarget.FindByName(nextTarget);
+                        CurrentWaypointTarget = nextPt != null ? nextPt.transform : null;
+                        CurrentWaypointLabel = nextTarget;
+                        CurrentObjectiveText = string.Format("Grand Tour ({0}/{1}): Visit {2}", CurrentStepIndex, mission.targetNames.Length, nextTarget);
+                    }
                 }
                 break;
             }
@@ -347,7 +356,14 @@ public class MissionManager : MonoBehaviour
         OrbitHoldTimer = 0f;
         OrbitHoldProgress01 = 0f;
         var m = ActiveMission;
-        if (m == null) return;
+        if (m == null)
+        {
+            CurrentWaypointTarget = null;
+            CurrentWaypointLabel = string.Empty;
+            CurrentObjectiveText = "Expedition Complete — Free Roam across the Solar System";
+            CurrentProgress01 = 1f;
+            return;
+        }
         CurrentObjectiveText = m.briefing;
         CurrentProgress01 = 0f;
         if (m.targetNames != null && m.targetNames.Length > 0)
