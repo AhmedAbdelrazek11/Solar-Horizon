@@ -294,7 +294,7 @@ public static class SolarUiBuilder
 
         CreateTopBandText("BrandTag", scrim.transform, "DEEP SPACE EXPLORATION", 16, Palette.AccentCyan, TextAlignmentOptions.Left,
             88f, 40f, 145f, 28f);
-        var titleTmp = CreateTopBandText("GameTitle", scrim.transform, "SOLAR\nVOYAGER", 74, Palette.TextPrimary, TextAlignmentOptions.TopLeft,
+        var titleTmp = CreateTopBandText("GameTitle", scrim.transform, "SOLAR\nHORIZON", 74, Palette.TextPrimary, TextAlignmentOptions.TopLeft,
             84f, 40f, 185f, 175f);
         titleTmp.lineSpacing = -10f;
         CreateTopBandText("TitleSub", scrim.transform, "Chart all eight worlds, hold gas giant orbit, and recover the lost Voyager-IX beacon.",
@@ -346,7 +346,7 @@ public static class SolarUiBuilder
 
         var card = CreateGlassPanel("SettingsCard", dim.transform,
             new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-            Vector2.zero, new Vector2(620f, 594f));
+            Vector2.zero, new Vector2(620f, 648f));
         CreateAccentStrip(card.transform, Palette.AccentCyan);
 
         CreateTopBandText("SettingsTitle", card.transform, "SYSTEM SETTINGS", 28, Palette.TextPrimary, TextAlignmentOptions.Center,
@@ -365,6 +365,9 @@ public static class SolarUiBuilder
         shell.qualityCycleButton = CreateButton("QualityBtn", card.transform, "PC",
             new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-150f, -462f), new Vector2(220f, 40f), false);
         shell.qualityValueText = shell.qualityCycleButton.GetComponentInChildren<TextMeshProUGUI>();
+
+        CreateTopBandText("CreatorTxt", card.transform, "Creator: Ahmed Abdelrazek Elsayed", 15, Palette.TextMuted, TextAlignmentOptions.Left,
+            44f, 44f, 504f, 28f);
 
         shell.settingsBackButton = CreateButton("BackBtn", card.transform, "BACK",
             new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 48f), new Vector2(240f, 48f), true);
